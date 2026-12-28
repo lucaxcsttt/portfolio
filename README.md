@@ -4,6 +4,8 @@ Site estático (HTML, CSS e JS), pronto para o Vercel. Não precisa de build.
 
 ## Páginas
 - `/` início
+- `/processo` como eu trabalho
+- `/curriculo` currículo, com download em PDF
 - `/govmind`, `/rabiscado`, `/trajeton`, `/medtrends`, `/prudent` cases completos
 - `/rabiscado-interativo`, `/trajeton-interativo` versões interativas
 
@@ -19,4 +21,4 @@ Cada `git push` no repositório publica uma nova versão automaticamente.
 - `index.html` e demais `.html`: uma página por rota (`vercel.json` deixa as URLs sem `.html`).
 - `dc/`: o motor que monta as telas e os protótipos interativos.
 - `assets/`: imagens.
-- `site.css`, `rabiscado-story.css`, `trajeton-story.css`: estilos.
+- `site.css`, `process.css`, `resume.css`, `rabiscado-story.css`, `trajeton-story.css`: estilos.

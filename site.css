@@ -2272,5 +2272,213 @@ html[data-rsfx="off"] .rq-ft img{animation:none}
 .mt-srch{max-width:none;padding:0 12px;gap:8px;height:30px}
 /* mobile: the closed menu panel must not push the page down */
 @media(max-width:900px){.nx-panel{position:absolute;left:clamp(12px,3vw,24px);right:clamp(12px,3vw,24px);top:100%;margin-top:8px}}
+/* hero: companies fly out like Figma collaborator cursors on hover */
+.hc-cos{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hc-co{position:absolute;display:flex;align-items:flex-start;gap:2px;color:var(--c);opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6);transition:opacity .35s ease,transform .6s cubic-bezier(.2,1.2,.3,1);transition-delay:0s}
+.hc-co svg{flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
+.hc-co-l{display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:28px;padding:0 10px;border-radius:999px 999px 999px 6px;background:var(--c);color:#fff;font:500 12.5px var(--fb);white-space:nowrap;box-shadow:0 8px 20px -10px rgba(23,23,26,.45)}
+.hc-co-l b{font-weight:600}
+.hc-co-l em{font-style:normal;opacity:.78;font-size:11.5px}
+.hc-co.c1{left:6%;top:11%;--dx:90px;--dy:70px}
+.hc-co.c2{right:5%;top:19%;--dx:-90px;--dy:50px}
+.hc-co.c3{left:2%;top:47%;--dx:110px;--dy:0px}
+.hc-co.c4{right:3%;top:55%;--dx:-110px;--dy:-10px}
+.hc-co.c5{left:7%;bottom:14%;--dx:90px;--dy:-60px}
+.hc-co.c6{right:7%;bottom:9%;--dx:-90px;--dy:-60px}
+.hcanvas:hover .hc-co{opacity:1;transform:none}
+.hcanvas:hover .hc-co.c2{transition-delay:.05s}.hcanvas:hover .hc-co.c3{transition-delay:.1s}.hcanvas:hover .hc-co.c4{transition-delay:.15s}.hcanvas:hover .hc-co.c5{transition-delay:.2s}.hcanvas:hover .hc-co.c6{transition-delay:.25s}
+.hcanvas:hover .hc-co-l{animation:hcFloat 3.2s ease-in-out .7s infinite}
+.hcanvas:hover .hc-co.c2 .hc-co-l{animation-delay:1.1s}.hcanvas:hover .hc-co.c3 .hc-co-l{animation-delay:.9s}.hcanvas:hover .hc-co.c4 .hc-co-l{animation-delay:1.3s}.hcanvas:hover .hc-co.c5 .hc-co-l{animation-delay:1s}.hcanvas:hover .hc-co.c6 .hc-co-l{animation-delay:1.2s}
+@keyframes hcFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-5px)}}
+@media(max-width:480px){.hc-co-l{height:24px;padding:0 8px;font-size:11px}.hc-co-l em{display:none}.hc-co.c3,.hc-co.c4{display:none}}
+@media (prefers-reduced-motion:reduce){.hc-co{transition:opacity .2s}.hcanvas:hover .hc-co-l{animation:none}}
+html[data-fx="off"] .hcanvas:hover .hc-co-l{animation:none}
+/* v2: brand logos of clients and products, no dates */
+.hc-co-l{height:36px;padding:0 12px;gap:7px;background:#fff;color:var(--tx);border:1px solid rgba(23,23,26,.08);border-radius:999px 999px 999px 8px;box-shadow:0 10px 24px -14px rgba(23,23,26,.45),0 0 0 2px var(--c) inset}
+.hc-co-l b{font-weight:600;font-size:12.5px;color:var(--tx)}
+.hc-lw{height:18px;width:auto;display:block}
+.hc-li{height:24px;width:24px;object-fit:contain;border-radius:6px;display:block}
+.hc-co.c1{left:4%;top:7%;--dx:100px;--dy:80px}
+.hc-co.c2{right:4%;top:11%;--dx:-100px;--dy:70px}
+.hc-co.c3{left:0;top:30%;--dx:120px;--dy:30px}
+.hc-co.c4{right:0;top:34%;--dx:-120px;--dy:20px}
+.hc-co.c5{left:1%;top:55%;--dx:120px;--dy:-10px}
+.hc-co.c6{right:2%;top:59%;--dx:-120px;--dy:-20px}
+.hc-co.c7{left:6%;top:auto;bottom:7%;--dx:100px;--dy:-70px}
+.hc-co.c8{right:6%;top:auto;bottom:4%;--dx:-100px;--dy:-70px}
+.hcanvas:hover .hc-co.c7{transition-delay:.3s}.hcanvas:hover .hc-co.c8{transition-delay:.35s}
+.hcanvas:hover .hc-co.c7 .hc-co-l{animation-delay:.8s}.hcanvas:hover .hc-co.c8 .hc-co-l{animation-delay:1.4s}
+@media(max-width:480px){.hc-co-l{height:30px;padding:0 9px}.hc-lw{height:14px}.hc-li{height:20px;width:20px}.hc-co.c3,.hc-co.c4,.hc-co.c5,.hc-co.c6{display:none}.hc-co.c3,.hc-co.c4{display:none}}
+/* hero v3: brand tiles drift in loose orbit, then snap into order on hover */
+.hc-orbit{position:absolute;inset:0;z-index:2;pointer-events:none;--k:1}
+.hc-t{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;transform:translate(calc(var(--x)*var(--k)),calc(var(--y)*var(--k))) rotate(var(--r));transition:transform .9s cubic-bezier(.2,.9,.25,1.08),filter .6s,opacity .6s}
+.hc-ti{display:grid;place-items:center;width:100%;height:100%;border-radius:18px;background:#fff;border:1px solid rgba(23,23,26,.06);box-shadow:0 1px 2px rgba(23,23,26,.06),0 14px 28px -14px rgba(23,23,26,.35);animation:hcTileIn .9s cubic-bezier(.2,.9,.25,1.1) both,hcDrift 7s ease-in-out 1s infinite}
+.hc-ti img{width:62%;height:62%;object-fit:contain}
+.hc-t.far{filter:blur(1.2px);opacity:.75}
+.hc-t.far .hc-ti{transform:scale(.82)}
+.hc-t.t1 .hc-ti{animation-delay:.15s,1.2s}.hc-t.t2 .hc-ti{animation-delay:.22s,2.1s;animation-duration:.9s,8s}.hc-t.t3 .hc-ti{animation-delay:.29s,.6s;animation-duration:.9s,9s}.hc-t.t4 .hc-ti{animation-delay:.36s,1.7s;animation-duration:.9s,7.5s}
+.hc-t.t5 .hc-ti{animation-delay:.43s,2.6s;animation-duration:.9s,8.5s}.hc-t.t6 .hc-ti{animation-delay:.5s,1.1s;animation-duration:.9s,9.5s}.hc-t.t7 .hc-ti{animation-delay:.57s,2.2s;animation-duration:.9s,8s}.hc-t.t8 .hc-ti{animation-delay:.64s,1.5s;animation-duration:.9s,7s}
+@keyframes hcTileIn{from{opacity:0;transform:translate(calc(var(--x)*-1*var(--k)),calc(var(--y)*-1*var(--k))) scale(.3)}to{opacity:1}}
+@keyframes hcDrift{0%,100%{translate:0 0}50%{translate:4px -8px}}
+.hcanvas:hover .hc-t{transform:translate(calc(var(--gx)*var(--k)),calc(var(--gy)*var(--k))) rotate(0deg);filter:none;opacity:1}
+.hcanvas:hover .hc-t.far .hc-ti{transform:none}
+.hcanvas:hover .hc-ti{animation-play-state:running,paused}
+.hcanvas:hover .t2{transition-delay:.03s}.hcanvas:hover .t3{transition-delay:.06s}.hcanvas:hover .t4{transition-delay:.09s}.hcanvas:hover .t5{transition-delay:.12s}.hcanvas:hover .t6{transition-delay:.15s}.hcanvas:hover .t7{transition-delay:.18s}.hcanvas:hover .t8{transition-delay:.21s}
+@media(max-width:1100px){.hc-orbit{--k:.88}}
+@media(max-width:900px){.hc-orbit{--k:.85}}
+@media(max-width:480px){.hc-orbit{--k:.6}.hc-t{width:44px;height:44px;margin:-22px 0 0 -22px}.hc-ti{border-radius:13px}}
+@media (prefers-reduced-motion:reduce){.hc-ti{animation:none}.hc-t{transition:none}}
+html[data-fx="off"] .hc-ti{animation:none}
+/* positions in container units so the orbit always fits the frame */
+.hcanvas{container-type:inline-size}
+.hc-t{transform:translate(calc(var(--x)*1cqw),calc(var(--y)*1cqw)) rotate(var(--r))}
+.hcanvas:hover .hc-t{transform:translate(calc(var(--gx)*1cqw),calc(var(--gy)*1cqw)) rotate(0deg)}
+@keyframes hcTileIn{from{opacity:0;transform:translate(calc(var(--x)*-1cqw),calc(var(--y)*-1cqw)) scale(.3)}to{opacity:1}}
+.hc-t{width:clamp(44px,14cqw,60px);height:clamp(44px,14cqw,60px);margin:calc(clamp(44px,14cqw,60px)/-2) 0 0 calc(clamp(44px,14cqw,60px)/-2)}
+.hc-orbit{--ky:1}
+.hc-t{transform:translate(calc(var(--x)*1cqw),calc(var(--y)*var(--ky)*1cqw)) rotate(var(--r))}
+.hcanvas:hover .hc-t{transform:translate(calc(var(--gx)*1cqw),calc(var(--gy)*var(--ky)*1cqw)) rotate(0deg)}
+@keyframes hcTileIn{from{opacity:0;transform:translate(calc(var(--x)*-1cqw),calc(var(--y)*var(--ky)*-1cqw)) scale(.3)}to{opacity:1}}
+@media(max-width:900px){.hc-orbit{--ky:.62}.hc-sel{width:min(300px,52%)}}
+/* v3.1: x in container width, y in container height, gather hugs the photo */
+.hcanvas{container-type:size}
+.hc-orbit{--pw:min(150px,31cqw)}
+.hc-t{transform:translate(calc(var(--x)*1cqw),calc(var(--y)*1cqh)) rotate(var(--r))}
+.hcanvas:hover .hc-t{transform:translate(calc(var(--sx)*(var(--pw) + 8px)),calc(var(--fy)*var(--pw)*1.25)) rotate(0deg)}
+@keyframes hcTileIn{from{opacity:0;transform:translate(calc(var(--x)*-1cqw),calc(var(--y)*-1cqh)) scale(.3)}to{opacity:1}}
+@media(max-width:900px){.hc-orbit{--pw:min(150px,26cqw)}}
+@media(max-width:900px){.hc-sel{width:min(250px,52%)}.hc-orbit{--pw:min(125px,26cqw)}}
+/* v4: invisible at rest; on hover the brands pop out from behind the photo */
+.hc-t{opacity:0;transform:translate(0,0) scale(.35) rotate(0deg);filter:none;transition:transform .7s cubic-bezier(.2,1.1,.3,1),opacity .35s ease;transition-delay:0s}
+.hc-t.far{filter:none;opacity:0}
+.hc-ti{animation:none}
+.hc-t.far .hc-ti{transform:none}
+.hcanvas:hover .hc-t{opacity:1;transform:translate(calc(var(--x)*1cqw),calc(var(--y)*1cqh)) scale(1) rotate(var(--r))}
+.hcanvas:hover .hc-t.far{opacity:.8;filter:blur(.8px)}
+.hcanvas:hover .hc-t.far .hc-ti{transform:scale(.84)}
+.hcanvas:hover .hc-ti{animation:hcDrift 6s ease-in-out .8s infinite;animation-play-state:running}
+.hcanvas:hover .t2 .hc-ti{animation-duration:7s}.hcanvas:hover .t3 .hc-ti{animation-duration:8s}.hcanvas:hover .t5 .hc-ti{animation-duration:7.5s}.hcanvas:hover .t6 .hc-ti{animation-duration:8.5s}.hcanvas:hover .t7 .hc-ti{animation-duration:6.5s}
+.hcanvas:hover .t1{transition-delay:0s}.hcanvas:hover .t2{transition-delay:.04s}.hcanvas:hover .t3{transition-delay:.08s}.hcanvas:hover .t4{transition-delay:.12s}.hcanvas:hover .t5{transition-delay:.16s}.hcanvas:hover .t6{transition-delay:.2s}.hcanvas:hover .t7{transition-delay:.24s}.hcanvas:hover .t8{transition-delay:.28s}
+.hc-sel{z-index:3}
+@media (prefers-reduced-motion:reduce){.hc-t{transition:opacity .2s}.hcanvas:hover .hc-ti{animation:none}}
+html[data-fx="off"] .hcanvas:hover .hc-ti{animation:none}
+/* v5: even distribution, all sharp */
+.hc-t.far,.hcanvas:hover .hc-t.far{filter:none!important;opacity:inherit}
+.hcanvas:hover .hc-t{filter:none}
+@media(max-width:900px){
+  .hc-t.t1{--x:-40;--y:-33}.hc-t.t2{--x:40;--y:-33}.hc-t.t3{--x:-40;--y:-11}.hc-t.t4{--x:40;--y:-11}
+  .hc-t.t5{--x:-40;--y:11}.hc-t.t6{--x:40;--y:11}.hc-t.t7{--x:-40;--y:33}.hc-t.t8{--x:40;--y:33}
+}
+@media(max-width:900px){
+  .hc-t.t1{--x:-40!important;--y:-33!important}.hc-t.t2{--x:40!important;--y:-33!important}.hc-t.t3{--x:-40!important;--y:-11!important}.hc-t.t4{--x:40!important;--y:-11!important}
+  .hc-t.t5{--x:-40!important;--y:11!important}.hc-t.t6{--x:40!important;--y:11!important}.hc-t.t7{--x:-40!important;--y:33!important}.hc-t.t8{--x:40!important;--y:33!important}
+}
+/* v6: on hover each brand rides a spiral around the photo and lands in its spot */
+@property --phi{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --s{syntax:'<number>';inherits:false;initial-value:1}
+.hc-t,.hcanvas:hover .hc-t{
+  --X:calc(var(--x)*1cqw);--Y:calc(var(--y)*1cqh);
+  transform:translate(calc(var(--s)*(var(--X)*cos(var(--phi)) - var(--Y)*sin(var(--phi)))),calc(var(--s)*(var(--X)*sin(var(--phi)) + var(--Y)*cos(var(--phi))))) rotate(calc(var(--r) + var(--phi)*.15));
+  transition:opacity .35s ease}
+.hc-t{opacity:0}
+.hcanvas:hover .hc-t{opacity:1;animation:hcPhi 1.6s cubic-bezier(.5,0,.15,1) both,hcRad 1.6s cubic-bezier(.25,.8,.3,1) both}
+@keyframes hcPhi{from{--phi:-340deg}to{--phi:0deg}}
+@keyframes hcRad{from{--s:.15}to{--s:1}}
+.hcanvas:hover .t1{animation-delay:0s}.hcanvas:hover .t2{animation-delay:.07s}.hcanvas:hover .t3{animation-delay:.14s}.hcanvas:hover .t4{animation-delay:.21s}
+.hcanvas:hover .t5{animation-delay:.28s}.hcanvas:hover .t6{animation-delay:.35s}.hcanvas:hover .t7{animation-delay:.42s}.hcanvas:hover .t8{animation-delay:.49s}
+.hcanvas:hover .hc-ti{animation:hcDrift 6s ease-in-out 2.2s infinite}
+@media (prefers-reduced-motion:reduce){.hcanvas:hover .hc-t{animation:none}.hcanvas:hover .hc-ti{animation:none}}
+html[data-fx="off"] .hcanvas:hover .hc-t{animation:none}
+/* v7: brands ride the frame like a track and stop in their spots (desktop) */
+@media(min-width:901px){
+.hcanvas:hover .hc-t{animation:none}
+@keyframes hcTr7{0.0%{transform:translate(0px,calc(-1.25*var(--pw) + 0.6*36px))} 3.6%{transform:translate(0px,calc(-1.25*var(--pw) + -1*36px))} 15.0%{transform:translate(calc(1*var(--pw) + 1*36px),calc(-1.25*var(--pw) + -1*36px))} 42.6%{transform:translate(calc(1*var(--pw) + 1*36px),calc(1.25*var(--pw) + 1*36px))} 65.6%{transform:translate(calc(-1*var(--pw) + -1*36px),calc(1.25*var(--pw) + 1*36px))} 93.2%{transform:translate(calc(-1*var(--pw) + -1*36px),calc(-1.25*var(--pw) + -1*36px))} 100.0%{transform:translate(calc(-0.5*var(--pw)),calc(-1.25*var(--pw) + -1*36px))}}
+.hc-t.t7{transform:translate(calc(-0.5*var(--pw)),calc(-1.25*var(--pw) + -1*36px))}
+.hcanvas:hover .hc-t.t7{animation:hcTr7 2.05s cubic-bezier(.45,.05,.25,1) 0.00s both}
+@keyframes hcTr3{0.0%{transform:translate(0px,calc(-1.25*var(--pw) + 0.6*36px))} 4.2%{transform:translate(0px,calc(-1.25*var(--pw) + -1*36px))} 17.9%{transform:translate(calc(1*var(--pw) + 1*36px),calc(-1.25*var(--pw) + -1*36px))} 50.7%{transform:translate(calc(1*var(--pw) + 1*36px),calc(1.25*var(--pw) + 1*36px))} 78.1%{transform:translate(calc(-1*var(--pw) + -1*36px),calc(1.25*var(--pw) + 1*36px))} 100.0%{transform:translate(calc(-1*var(--pw) + -1*36px),calc(-0.5*var(--pw)))}}
+.hc-t.t3{transform:translate(calc(-1*var(--pw) + -1*36px),calc(-0.5*var(--pw)))}
+.hcanvas:hover .hc-t.t3{animation:hcTr3 1.76s cubic-bezier(.45,.05,.25,1) 0.09s both}
+@keyframes hcTr5{0.0%{transform:translate(0px,calc(-1.25*var(--pw) + 0.6*36px))} 4.8%{transform:translate(0px,calc(-1.25*var(--pw) + -1*36px))} 20.1%{transform:translate(calc(1*var(--pw) + 1*36px),calc(-1.25*var(--pw) + -1*36px))} 57.0%{transform:translate(calc(1*var(--pw) + 1*36px),calc(1.25*var(--pw) + 1*36px))} 87.7%{transform:translate(calc(-1*var(--pw) + -1*36px),calc(1.25*var(--pw) + 1*36px))} 100.0%{transform:translate(calc(-1*var(--pw) + -1*36px),calc(0.5*var(--pw)))}}
+.hc-t.t5{transform:translate(calc(-1*var(--pw) + -1*36px),calc(0.5*var(--pw)))}
+.hcanvas:hover .hc-t.t5{animation:hcTr5 1.60s cubic-bezier(.45,.05,.25,1) 0.18s both}
+@keyframes hcTr8{0.0%{transform:translate(0px,calc(-1.25*var(--pw) + 0.6*36px))} 6.1%{transform:translate(0px,calc(-1.25*var(--pw) + -1*36px))} 25.6%{transform:translate(calc(1*var(--pw) + 1*36px),calc(-1.25*var(--pw) + -1*36px))} 72.6%{transform:translate(calc(1*var(--pw) + 1*36px),calc(1.25*var(--pw) + 1*36px))} 100.0%{transform:translate(calc(-0.5*var(--pw)),calc(1.25*var(--pw) + 1*36px))}}
+.hc-t.t8{transform:translate(calc(-0.5*var(--pw)),calc(1.25*var(--pw) + 1*36px))}
+.hcanvas:hover .hc-t.t8{animation:hcTr8 1.31s cubic-bezier(.45,.05,.25,1) 0.27s both}
+@keyframes hcTr6{0.0%{transform:translate(0px,calc(-1.25*var(--pw) + 0.6*36px))} 7.2%{transform:translate(0px,calc(-1.25*var(--pw) + -1*36px))} 30.4%{transform:translate(calc(1*var(--pw) + 1*36px),calc(-1.25*var(--pw) + -1*36px))} 86.2%{transform:translate(calc(1*var(--pw) + 1*36px),calc(1.25*var(--pw) + 1*36px))} 100.0%{transform:translate(calc(0.5*var(--pw)),calc(1.25*var(--pw) + 1*36px))}}
+.hc-t.t6{transform:translate(calc(0.5*var(--pw)),calc(1.25*var(--pw) + 1*36px))}
+.hcanvas:hover .hc-t.t6{animation:hcTr6 1.14s cubic-bezier(.45,.05,.25,1) 0.36s both}
+@keyframes hcTr4{0.0%{transform:translate(0px,calc(-1.25*var(--pw) + 0.6*36px))} 10.6%{transform:translate(0px,calc(-1.25*var(--pw) + -1*36px))} 44.9%{transform:translate(calc(1*var(--pw) + 1*36px),calc(-1.25*var(--pw) + -1*36px))} 100.0%{transform:translate(calc(1*var(--pw) + 1*36px),calc(0.5*var(--pw)))}}
+.hc-t.t4{transform:translate(calc(1*var(--pw) + 1*36px),calc(0.5*var(--pw)))}
+.hcanvas:hover .hc-t.t4{animation:hcTr4 0.85s cubic-bezier(.45,.05,.25,1) 0.45s both}
+@keyframes hcTr2{0.0%{transform:translate(0px,calc(-1.25*var(--pw) + 0.6*36px))} 14.7%{transform:translate(0px,calc(-1.25*var(--pw) + -1*36px))} 62.1%{transform:translate(calc(1*var(--pw) + 1*36px),calc(-1.25*var(--pw) + -1*36px))} 100.0%{transform:translate(calc(1*var(--pw) + 1*36px),calc(-0.5*var(--pw)))}}
+.hc-t.t2{transform:translate(calc(1*var(--pw) + 1*36px),calc(-0.5*var(--pw)))}
+.hcanvas:hover .hc-t.t2{animation:hcTr2 0.69s cubic-bezier(.45,.05,.25,1) 0.54s both}
+@keyframes hcTr1{0.0%{transform:translate(0px,calc(-1.25*var(--pw) + 0.6*36px))} 43.4%{transform:translate(0px,calc(-1.25*var(--pw) + -1*36px))} 100.0%{transform:translate(calc(0.5*var(--pw)),calc(-1.25*var(--pw) + -1*36px))}}
+.hc-t.t1{transform:translate(calc(0.5*var(--pw)),calc(-1.25*var(--pw) + -1*36px))}
+.hcanvas:hover .hc-t.t1{animation:hcTr1 0.40s cubic-bezier(.45,.05,.25,1) 0.63s both}
+.hcanvas:hover .hc-t{transition:opacity .25s ease}
+}
+@media(min-width:901px){.hc-ti{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.hcanvas:hover .hc-t{animation:none!important}}
+html[data-fx="off"] .hcanvas:hover .hc-t{animation:none!important}
+/* v8: brands simply appear in place, scattered, on hover (no travel) */
+.hcanvas .hc-t,.hcanvas:hover .hc-t{animation:none!important}
+.hc-ti,.hcanvas:hover .hc-ti{transform:none!important}
+.hc-t .hc-ti{opacity:0;scale:.6;transition:opacity .3s ease,scale .45s cubic-bezier(.2,1.3,.4,1)}
+.hcanvas .hc-t{opacity:1!important}
+.hcanvas:hover .hc-t .hc-ti{opacity:1;scale:1;animation:hcDrift 6s ease-in-out 1s infinite}
+.hcanvas:hover .t1 .hc-ti{transition-delay:0s}.hcanvas:hover .t2 .hc-ti{transition-delay:.05s}.hcanvas:hover .t3 .hc-ti{transition-delay:.1s}.hcanvas:hover .t4 .hc-ti{transition-delay:.15s}
+.hcanvas:hover .t5 .hc-ti{transition-delay:.2s}.hcanvas:hover .t6 .hc-ti{transition-delay:.25s}.hcanvas:hover .t7 .hc-ti{transition-delay:.3s}.hcanvas:hover .t8 .hc-ti{transition-delay:.35s}
+@media (prefers-reduced-motion:reduce){.hc-t .hc-ti{transition:opacity .2s;scale:1}.hcanvas:hover .hc-t .hc-ti{animation:none}}
+html[data-fx="off"] .hcanvas:hover .hc-t .hc-ti{animation:none}
 
 dc-import{display:contents}
+
+/* cartao de foco: frase a esquerda, numeros a direita */
+.fcard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:stretch;padding:clamp(24px,3.2vw,40px)}
+.fc-main{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.fc-h{margin:0;font-size:clamp(26px,2.9vw,38px);line-height:1.12;letter-spacing:-.03em;font-weight:600;text-wrap:balance;max-width:14em}
+.fc-go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:20px;font-size:15px;font-weight:500}
+.fc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fc-s{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-left:clamp(16px,2vw,28px);border-left:1px solid var(--line)}
+.fc-s+.fc-s{margin-left:clamp(16px,2vw,28px)}
+.fc-v{font-size:clamp(40px,4.6vw,60px);line-height:1;letter-spacing:-.04em;font-weight:600;font-variant-numeric:tabular-nums}
+.fc-s+.fc-s .fc-v{color:var(--pc)}
+@media(max-width:760px){.fcard{grid-template-columns:minmax(0,1fr)}.fc-go{padding-top:8px}.fc-s{gap:12px}}
+@media(max-width:900px){.fc-s{justify-content:flex-start;gap:14px}}
+/* local, data e hora */
+.clk{display:flex;flex-direction:column;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+.clk b{font-size:13px;font-weight:500;color:var(--tx)}
+.clk>span{font-size:12px;color:var(--tx3)}
+.clk-nav{margin-right:8px}
+.clk-foot{display:none}
+@media(max-width:1180px){.clk-nav{display:none}.clk-foot{display:flex}}
+@media(min-width:1181px){html[data-scrolled] .nx:not(.nx-case) .nx-bar{max-width:1120px}}
+/* relogio nos cases */
+@media(min-width:761px){.clk-nav.clk-wide{display:flex}.clk-foot.clk-wide{display:none}}
+@media(max-width:760px){.clk-nav.clk-wide{display:none}.clk-foot.clk-wide{display:flex}}
+.clk-ts,.clk-rs{color:inherit;text-align:left}
+.clk-ts b,.clk-rs b{color:inherit}
+.clk-ts>span,.clk-rs>span{color:inherit;opacity:.78}
+
+/* ===== destaque do ultimo lancamento (Home): usa .feat dos cases ===== */
+.lc-sec{padding:clamp(24px,3vw,48px) 0 clamp(72px,9vw,120px)}
+.lc-links{display:flex;flex-wrap:wrap;gap:4px 28px}
+.lc-media{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(20px,2.6vw,36px);align-items:stretch}
+.lc-v,.lc-side{min-width:0}
+.lc-side{display:flex;flex-direction:column;gap:28px}
+.lc-fr{position:relative;display:grid;place-items:end;padding:16px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background-color:#0F5A44;background-size:cover;background-position:center}
+.lc-side .lc-fr{border-radius:16px;padding:12px}
+.lc-fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lc-play{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--tx);transition:transform .25s}
+.lc-side .lc-play{width:44px;height:44px}
+.lc-play svg{margin-left:2px}
+.lc-fr:hover .lc-play{transform:scale(1.06)}
+.lc-fr:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+.lc-cap{margin:12px 0 0;font-size:14px;line-height:1.4;color:var(--tx3)}
+.lc-soon{margin-top:auto;padding-top:20px;border-top:1px solid var(--line2)}
+.lc-soon h3{margin:0 0 6px;font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.lc-soon p{margin:0;font-size:15px;line-height:1.5;color:var(--tx2);max-width:44ch}
+@media(max-width:860px){.lc-media{grid-template-columns:minmax(0,1fr)}.lc-soon{margin-top:0}}
+@media(max-width:640px){.lc-fr{border-radius:16px}}
+@media (prefers-reduced-motion:reduce){.lc-play{transition:none}}

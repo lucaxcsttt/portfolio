@@ -30,7 +30,6 @@
 .cv-w b{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
 .cv-w small{font-size:14.5px;color:var(--tx3)}
 .cv-co{margin:2px 0 0;font-size:16px;line-height:1.45;color:var(--tx3)}
-.cv-sc{margin:10px 0 0;font-size:16.5px;line-height:1.55;color:var(--tx);max-width:72ch;text-wrap:pretty}
 .cv-x ul{margin:12px 0 0;padding:0 0 0 18px;max-width:72ch}
 .cv-x li::marker{color:var(--tx3)}
 .cv-x li{margin-top:8px;padding-left:4px;font-size:16px;line-height:1.55;color:var(--tx2);text-wrap:pretty}
